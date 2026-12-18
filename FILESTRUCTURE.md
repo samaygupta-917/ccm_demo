@@ -4,7 +4,9 @@
 ccm_demo/
 ├─ README.md                        overview, setup, demo logins
 ├─ FILESTRUCTURE.md                 this file
-├─ ceph-crm-database (1).docx       planned PostgreSQL schema (39 tables, 1 view)
+├─ ceph-crm-database (1).docx       explains every table, column and query
+├─ database/
+│  └─ schema.sql                    PostgreSQL schema: 39 tables, 1 view (run on an empty DB)
 │
 ├─ app/                             Next.js routes (App Router)
 │  ├─ (auth)/login/page.js          /login

@@ -65,7 +65,16 @@ See [FILESTRUCTURE.md](FILESTRUCTURE.md) for every folder and file.
 
 ## Database design
 
-`ceph-crm-database (1).docx` describes the planned PostgreSQL schema for a real backend (39 tables and 1 view, PostgreSQL 14+).
+**`database/schema.sql`** is the ready-to-run PostgreSQL schema (PostgreSQL 14+): 39 tables, 1 view (GST per invoice line), 3 enum types, plus starting rows for the pipeline stages, price-book tiers and default settings. Run it on an empty database:
+
+```bash
+createdb ceph_crm
+psql -d ceph_crm -v ON_ERROR_STOP=1 -f database/schema.sql
+```
+
+It runs in one transaction, so nothing is created if any statement fails. `ceph-crm-database (1).docx` explains every table and column and lists the queries the app needs.
+
+The app does not use the database yet: it still keeps its data in the browser. Connecting the two needs a backend.
 
 ## Known limitations
 
