@@ -2,7 +2,7 @@
 
 // Contacts page: designation, email, contact number and primary-contact flag (c[5]).
 V.contacts = () =>
-  `<div class="flex items-center mb-3"><h1 class="text-xl font-bold flex-1">Contacts</h1><button class="btn btn-p" onclick="openContactForm()">New contact</button></div>` +
+  `<div class="flex items-center mb-3"><h1 class="text-xl font-bold flex-1">Contacts</h1><div class="flex gap-2">${dxButtons('contacts')}<button class="btn btn-p" onclick="openContactForm()">New contact</button></div></div>` +
   table(
     ['Name', 'Designation', 'Account', 'Email', 'Contact number', ''],
     S.contacts

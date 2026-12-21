@@ -50,11 +50,16 @@ ccm_demo/
 │  ├─ settings/                     settings (profile, appearance, company, price book, …),
 │  │                                theme (light/dark and gradient colour themes)
 │  ├─ teams/                        teams, home-board, rep-detail
+│  ├─ data/
+│  │  ├─ sheet-files.js            read/write .xlsx and .csv in the browser (no libraries)
+│  │  └─ import-export.js          Import & export page: accounts, contacts, leads
 │  └─ ai/
 │     └─ assistant.js               Ask AI demo: side panel, fixed questions, answers from
 │                                   live CRM data. Loaded last.
 │
 ├─ public/ceph-crm.js               GENERATED from modules/ — do not edit
+├─ public/samples/                  demo Excel files with made-up data, for trying Import:
+│                                   demo-accounts.xlsx, demo-contacts.xlsx, demo-leads.xlsx
 ├─ scripts/build-runtime.js         joins modules/ (manifest order) into public/ceph-crm.js
 │
 ├─ package.json                     scripts and dependencies (Next 14, React 18)
@@ -68,12 +73,13 @@ ccm_demo/
 
 ## Where to change things
 
-| To change…                       | Edit                                                             |
-| -------------------------------- | ---------------------------------------------------------------- |
-| Colours, gradients, spacing      | `app/globals.css` (theme palettes are at the end)                |
-| Demo data                        | `modules/core/seed.js`                                           |
-| Roles and what each role can see | `modules/auth/roles.js`, `modules/opportunities/permissions.js`  |
-| Ask AI questions and answers     | `modules/ai/assistant.js` (`AI_QUESTIONS`, `AI_ANSWERS`)         |
-| Header and navigation            | `components/layout/CrmShell.js`, `modules/auth/portal-render.js` |
+| To change…                         | Edit                                                             |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| Colours, gradients, spacing        | `app/globals.css` (theme palettes are at the end)                |
+| Demo data                          | `modules/core/seed.js`                                           |
+| Roles and what each role can see   | `modules/auth/roles.js`, `modules/opportunities/permissions.js`  |
+| Ask AI questions and answers       | `modules/ai/assistant.js` (`AI_QUESTIONS`, `AI_ANSWERS`)         |
+| Import & export columns and checks | `modules/data/import-export.js` (`DX`)                           |
+| Header and navigation              | `components/layout/CrmShell.js`, `modules/auth/portal-render.js` |
 
 After editing anything in `modules/`, run `npm run build:runtime`.

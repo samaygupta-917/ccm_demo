@@ -24,7 +24,13 @@ const prioOptions = (selected) =>
     (p) => `<option ${p === (selected || 'Medium') ? 'selected' : ''}>${p}</option>`
   ).join('');
 const knownAccounts = () =>
-  [...new Set([...S.opps.map((o) => o.account), ...S.contacts.map((c) => c[2])])].filter(Boolean);
+  [
+    ...new Set([
+      ...S.opps.map((o) => o.account),
+      ...Object.keys(S.accountInfo || {}),
+      ...S.contacts.map((c) => c[2]),
+    ]),
+  ].filter(Boolean);
 
 // Priority can be changed at any time, from the opportunity page, the list or the board.
 function setPriority(id, value) {

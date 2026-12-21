@@ -64,5 +64,7 @@
   "modules/quotations/signature-sync.js",
   "modules/invoices/online-pay.js",
   "modules/core/fab-hook.js",
+  "modules/data/sheet-files.js",
+  "modules/data/import-export.js",
   "modules/ai/assistant.js"
 ]

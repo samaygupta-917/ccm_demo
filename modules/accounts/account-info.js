@@ -115,10 +115,10 @@ function saveAccountAddress(e, name) {
 
 // Accounts list: same columns as before, plus the address and an edit button for those allowed.
 V.accounts = () => {
-  const names = [...new Set(S.opps.map((o) => o.account))],
+  const names = allAccountNames(),
     edit = canEditAddress();
   return (
-    `<h1 class="text-xl font-bold mb-3">Accounts</h1>` +
+    `<div class="flex items-center gap-2 mb-3"><h1 class="text-xl font-bold flex-1">Accounts</h1>${dxButtons('accounts')}</div>` +
     table(
       ['Account', 'Open deals', 'Open pipeline', 'Won', 'Address', ''],
       names
